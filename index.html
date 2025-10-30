@@ -38,29 +38,36 @@
                     <li><a href="layanan.html" class="nav-link">Layanan</a></li>
                     <li><a href="kontak.html" class="nav-link">Kontak</a></li>
                 </ul>
+                <button class="mobile-menu-btn">☰</button>
             </div>
         </nav>
     </header>
 
-    <!-- Hero Section -->
+    <!-- Hero Section dengan Slideshow -->
     <section class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <h1>Selamat Datang di Web Kampung</h1>
-                <p>Pusat Layanan Informasi Resmi Kampung</p>
-            </div>
+        <div class="hero-slideshow">
+            <div class="slide slide-1 active"></div>
+            <div class="slide slide-2"></div>
+            <div class="slide slide-3"></div>
+            <div class="slide slide-4"></div>
+        </div>
+        
+        <div class="hero-content">
+            <h1>Selamat Datang di Web Kampung</h1>
+            <p>Website Resmi Kampung Kumendaman Suryodiningratan Mantrijeron, Yogyakarta. Media komunikasi dan transparansi Pemerintah Kampung untuk seluruh masyarakat</p>
+            <a href="profil.html" class="btn">Profil Kampung →</a>
+        </div>
+        
+        <div class="slide-nav">
+            <div class="slide-dot active" data-slide="0"></div>
+            <div class="slide-dot" data-slide="1"></div>
+            <div class="slide-dot" data-slide="2"></div>
+            <div class="slide-dot" data-slide="3"></div>
         </div>
     </section>
 
     <!-- Main Content -->
     <main class="container">
-        <!-- Website Info -->
-        <section class="website-info">
-            <h2>Website Kampung</h2>
-            <p>Website Resmi Kampung Kumendaman Suryodiningratan Mantrijeron, Yogyakarta. Media komunikasi dan transparansi Pemerintah Kampung untuk seluruh masyarakat</p>
-            <a href="profil.html" class="btn">Profil Kampung →</a>
-        </section>
-
         <!-- Gallery Section -->
         <section class="gallery-section">
             <div class="gallery-header">
@@ -200,7 +207,6 @@
 
     <!-- Dark Mode Toggle -->
     <button class="theme-toggle" id="themeToggle">🌙</button>
-
     <script src="script.js"></script>
 </body>
 </html>

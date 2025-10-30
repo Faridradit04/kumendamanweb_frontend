@@ -509,3 +509,146 @@ document.addEventListener('DOMContentLoaded', function() {
         body.style.opacity = '1';
     }, 100);
 });
+
+// Slideshow Functionality
+document.addEventListener('DOMContentLoaded', function() {
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.slide-dot');
+    let currentSlide = 0;
+    const slideInterval = 5000; // 5 seconds
+    
+    function showSlide(n) {
+        // Hide all slides
+        slides.forEach(slide => {
+            slide.classList.remove('active');
+        });
+        
+        // Remove active class from all dots
+        dots.forEach(dot => {
+            dot.classList.remove('active');
+        });
+        
+        // Show the selected slide
+        slides[n].classList.add('active');
+        dots[n].classList.add('active');
+        
+        currentSlide = n;
+    }
+    
+    function nextSlide() {
+        let next = currentSlide + 1;
+        if (next >= slides.length) {
+            next = 0;
+        }
+        showSlide(next);
+    }
+    
+    // Set up automatic slideshow
+    let slideTimer = setInterval(nextSlide, slideInterval);
+    
+    // Add click event to dots
+    dots.forEach((dot, index) => {
+        dot.addEventListener('click', function() {
+            clearInterval(slideTimer);
+            showSlide(index);
+            // Restart the timer
+            slideTimer = setInterval(nextSlide, slideInterval);
+        });
+    });
+    
+    // Pause slideshow on hover
+    const heroSection = document.querySelector('.hero');
+    heroSection.addEventListener('mouseenter', function() {
+        clearInterval(slideTimer);
+    });
+    
+    heroSection.addEventListener('mouseleave', function() {
+        slideTimer = setInterval(nextSlide, slideInterval);
+    });
+    
+    // Dark Mode Functionality
+    const themeToggle = document.getElementById('themeToggle');
+    const body = document.body;
+    
+    function initializeTheme() {
+        const savedTheme = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        
+        if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+            enableDarkMode();
+        } else {
+            disableDarkMode();
+        }
+    }
+    
+    function enableDarkMode() {
+        body.classList.add('dark-mode');
+        themeToggle.textContent = '☀️';
+        localStorage.setItem('theme', 'dark');
+    }
+    
+    function disableDarkMode() {
+        body.classList.remove('dark-mode');
+        themeToggle.textContent = '🌙';
+        localStorage.setItem('theme', 'light');
+    }
+    
+    // Toggle theme
+    themeToggle.addEventListener('click', () => {
+        if (body.classList.contains('dark-mode')) {
+            disableDarkMode();
+        } else {
+            enableDarkMode();
+        }
+    });
+    
+    // Mobile Menu Functionality
+    const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+    const navMenu = document.querySelector('.nav-menu');
+    
+    mobileMenuBtn.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+        mobileMenuBtn.textContent = navMenu.classList.contains('active') ? '✕' : '☰';
+    });
+    
+    // Close menu when clicking on links
+    document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+            if (window.innerWidth <= 768) {
+                navMenu.classList.remove('active');
+                mobileMenuBtn.textContent = '☰';
+            }
+        });
+    });
+    
+    // Close menu when clicking outside
+    document.addEventListener('click', (e) => {
+        if (window.innerWidth <= 768 && 
+            !e.target.closest('.nav-menu') && 
+            !e.target.closest('.mobile-menu-btn') &&
+            navMenu.classList.contains('active')) {
+            navMenu.classList.remove('active');
+            mobileMenuBtn.textContent = '☰';
+        }
+    });
+    
+    // Handle window resize
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 768) {
+            navMenu.classList.remove('active');
+            mobileMenuBtn.textContent = '☰';
+        }
+    });
+    
+    // Initialize theme
+    initializeTheme();
+    
+    // Add loading animation
+    body.style.opacity = '0';
+    body.style.transition = 'opacity 0.3s ease';
+    
+    setTimeout(() => {
+        body.style.opacity = '1';
+    }, 100);
+});
+
